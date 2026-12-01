@@ -7,6 +7,8 @@ from . import api
 router = DefaultRouter()
 
 router.register("categorias", api.CategoriaViewSet, basename="categoria")
+router.register("tecnologias", api.TecnologiaViewSet, basename="tecnologia")
+router.register("proyectos", api.ProyectoViewSet, basename="proyecto")
 
 urlpatterns = [
     path("", include(router.urls)),

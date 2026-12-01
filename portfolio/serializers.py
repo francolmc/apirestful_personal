@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth.models import User
-from .models import Categoria
+from .models import Categoria, Tecnologia, Proyecto
 
 class CategoriaSerializer(serializers.ModelSerializer):
     class Meta:
@@ -30,3 +30,13 @@ class PerfilSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ["id", "username", "email"]
+
+class TecnologiaSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Tecnologia
+        fields = "__all__"
+
+class ProyectoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Proyecto
+        fields = "__all__"
