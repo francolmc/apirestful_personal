@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'portfolio',
     'rest_framework_simplejwt',
     'corsheaders',
+    'drf_spectacular',
 ]
 
 MIDDLEWARE = [
@@ -142,6 +143,7 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 5,
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
 
 SIMPLE_JWT = {
@@ -153,3 +155,9 @@ SIMPLE_JWT = {
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:3000',
 ]
+
+SPECTACULAR_SETTINGS = {
+  'TITLE': 'API Portafolio',
+  'DESCRIPTION': 'API REST de proyectos',
+  'VERSION': '1.0.0',
+}
