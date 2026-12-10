@@ -30,7 +30,32 @@ class PerfilView(generics.RetrieveAPIView):
 class TecnologiaViewSet(viewsets.ModelViewSet):
     queryset = Tecnologia.objects.order_by('nombre')
     serializer_class = TecnologiaSerializer
+    pagination_class = PaginacionEstandar
+    filter_backends = [
+        filters.SearchFilter,
+        filters.OrderingFilter
+    ]
+    search_fields = ['nombre']
+    ordering_fields = ['id', 'nombre']
+    ordering = ['nombre']
 
 class ProyectoViewSet(viewsets.ModelViewSet):
     queryset = Proyecto.objects.all()
     serializer_class = ProyectoSerializer
+    pagination_class = PaginacionEstandar
+    filter_backends = [
+        filters.SearchFilter,
+        filters.OrderingFilter
+    ]
+    search_fields = ['titulo', 'descripcion']
+    ordering_fields = ['id', 'titulo']
+    ordering = ['id']
+
+    def get_queryset(self):
+       # hacemos la consulta con las tablas relacionadas a proyecto
+       queryset = Proyecto.objects.select_related('categoria').prefetch_related('tecnologias').order_by('id')
+       categoria = self.request.query_params.get('categoria') # en caso que quieran buscar por categoria
+       if categoria and categoria.isdigit():
+           # aplicar filtr de busqueda por categoria
+           queryset = queryset.filter(categoria_id=categoria)
+       return queryset

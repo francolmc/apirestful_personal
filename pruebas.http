@@ -67,5 +67,22 @@ GET http://127.0.0.1:8000/api/v1/tecnologias/ HTTP/1.1
 Content-Type: application/json
 
 ###
-GET http://127.0.0.1:8000/api/v1/proyectos/ HTTP/1.1
+# Reemplaza el token y los IDs por valores existentes.
+POST http://127.0.0.1:8000/api/v1/proyectos/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer <token_de_acceso>
+
+{
+    "titulo": "Mi proyecto",
+    "descripcion": "Descripcion de mi proyecto",
+    "categoria": 1,
+    "tecnologias": [1]
+}
+
+###
+GET http://127.0.0.1:8000/api/v1/proyectos/?categoria=1 HTTP/1.1
+Content-Type: application/json
+
+###
+GET http://127.0.0.1:8000/api/v1/tecnologias/ HTTP/1.1
 Content-Type: application/json
